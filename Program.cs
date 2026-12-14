@@ -1,95 +1,36 @@
 ﻿
-PrintHeader();
-PrintHeader();
-
-Console.WriteLine("Основная часть программы");
-
-PrintFooter();
-
-void PrintHeader()
+class Program
 {
-    Console.WriteLine("^_^");
-    Console.WriteLine("Лабораторная работа №13");
-    Console.WriteLine("0_0");
-    Console.WriteLine("Дата формирования отчёта");
-}
-
-void PrintFooter()
-{
-    Console.WriteLine(">_<");
-    Console.WriteLine("Конец программы");
-    Console.WriteLine("X_X");
-}
-
-
-void PrintStudentCard(string name, int age, string group)
-{
-    Console.WriteLine($"Студент: {name}, возраст: {age}, группа: {group}");
-}
-
-PrintStudentCard("Егор", 18, "ИС-21");
-PrintStudentCard("Валерия", 17, "ИС-22");
-
-
-double CalculateScholarship(double baseAmount, double bonusPercent)
-{
-    return baseAmount + baseAmount * bonusPercent / 100;
-}
-
-bool IsEligibleForBonus(double averageGrade)
-{
-    return averageGrade >= 4.5;
-}
-
-double averageGrade = 4.7;
-double result;
-
-if (IsEligibleForBonus(averageGrade))
-{
-    result = CalculateScholarship(2000, 15);
-    Console.WriteLine("Студент получает надбавку.");
-}
-else
-{
-    result = CalculateScholarship(2000, 0);
-    Console.WriteLine("Студент не получает надбавку.");
-}
-
-Console.WriteLine($"Средний балл: {averageGrade}");
-Console.WriteLine($"Размер стипендии: {result}");
-
-
-double CalculateAverageGrade(int[] grades)
-{
-    int sum = 0;
-
-    foreach (int grade in grades)
+    static void Main()
     {
-        sum += grade;
-    }
+        string word = "level";
 
-    return (double)sum / grades.Length;
-}
+        bool result = IsPalindrome(word);
 
-int CountFives(int[] grades)
-{
-    int count = 0;
+        Console.WriteLine($"Слово: {word}");
 
-    foreach (int grade in grades)
-    {
-        if (grade == 5)
+        if (result)
         {
-            count++;
+            Console.WriteLine("Слово является палиндромом.");
+        }
+        else
+        {
+            Console.WriteLine("Слово не является палиндромом.");
         }
     }
 
-    return count;
+    static bool IsPalindrome(string word)
+    {
+        word = word.ToLower();
+
+        for (int i = 0; i < word.Length / 2; i++)
+        {
+            if (word[i] != word[word.Length - 1 - i])
+            {
+                return false;
+            }
+        }
+
+        return true;
+    }
 }
-
-int[] grades = { 4, 5, 3, 5, 4 };
-
-double average = CalculateAverageGrade(grades);
-int fives = CountFives(grades);
-
-Console.WriteLine($"Средний балл: {average}");
-Console.WriteLine($"Количество пятёрок: {fives}");
